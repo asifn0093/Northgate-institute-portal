@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northgate Institute of Technology Portal</title>
+<meta name="claude:search" content="A single-page demo portal for Northgate Institute of Technology, used for testing. Visitors browse programs, admission dates and news, and fill out a sample application form. Clean admin-style layout in a custom color theme.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f8fb;--surface:#fff;--ink:#0f172a;--muted:#5b6678;--line:#d5dbe5;--brand:#c2410c;--brand-ink:#fff;--soft:#ffedd5;--ok:#15803d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--surface:#151c2e;--ink:#e8edf7;--muted:#9aa6bd;--line:#27324b;--brand:#fb923c;--brand-ink:#0b1020;--soft:#3a2415;--ok:#4ade80}}
+:root[data-theme="dark"]{--bg:#0d1220;--surface:#151c2e;--ink:#e8edf7;--muted:#9aa6bd;--line:#27324b;--brand:#fb923c;--brand-ink:#0b1020;--soft:#3a2415;--ok:#4ade80}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:1080px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-style:normal;font-size:15px}
+nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+nav a{padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px}
+nav a:hover,nav a:focus-visible{background:var(--soft);color:var(--ink)}
+.btn{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:8px;font:600 14px inherit;font-family:inherit;cursor:pointer;text-decoration:none}
+.btn.p{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+main{max-width:1080px;margin:auto;padding:0 20px 60px}
+section{padding-top:48px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 14px;letter-spacing:-.02em}
+h2{font-size:24px;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px}
+.hero{padding-top:56px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}
+.hero p{font-size:18px;color:var(--muted);max-width:56ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.panel h3{margin:0 0 10px;font-size:16px}
+.dates{list-style:none;margin:0;padding:0}
+.dates li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.dates li:first-child{border-top:0}
+.dates b{white-space:nowrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:999px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.tag{display:inline-block;background:var(--soft);padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-right:6px}
+.news article{padding:14px 0;border-top:1px solid var(--line)}
+.news article:first-child{border-top:0}
+.news time{color:var(--muted);font-size:13px}
+.news h3{margin:2px 0;font-size:17px}
+.news p{margin:0;color:var(--muted)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+label{display:block;font-weight:700;font-size:13px;margin-bottom:5px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.full{grid-column:1/-1}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.msg{font-weight:600}
+.msg.ok{color:var(--ok)}
+.msg.err{color:#dc2626}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.contact p{margin:0;color:var(--muted)}
+footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:22px;font-size:14px}
+@media (max-width:760px){.hero,form{grid-template-columns:1fr}}
+@media print{header{position:static}.btn,.tabs{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar">
+  <a class="logo" href="#home"><i>N</i><span>Northgate Institute of Technology</span></a>
+  <nav aria-label="Sections">
+   <a href="#programs">Programs</a><a href="#news">News</a><a href="#apply">Apply</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn p" href="#apply">Apply now</a>
+ </div>
+</header>
+
+<main id="home">
+ <div class="hero">
+  <div>
+   <h1>Engineering the next decade, one project at a time.</h1>
+   <p>Northgate Institute of Technology is a sample institute for testing your E-Access project. Browse programs, check intake dates and send a test application.</p>
+   <p class="actions"><a class="btn p" href="#programs">Explore programs</a> <a class="btn" href="#contact">Contact admissions</a></p>
+  </div>
+  <div class="panel">
+   <h3>Fall 2027 intake</h3>
+   <ul class="dates">
+    <li><span>Applications open</span><b>Feb 1, 2027</b></li>
+    <li><span>Aptitude test</span><b>Mar 20, 2027</b></li>
+    <li><span>Offers released</span><b>Apr 15, 2027</b></li>
+    <li><span>Orientation week</span><b>Aug 30, 2027</b></li>
+   </ul>
+  </div>
+ </div>
+
+ <section id="programs">
+  <h2>Programs</h2>
+  <p class="sub">Filter by level to see what is on offer.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Filter programs">
+   <button aria-pressed="true" data-f="all">All</button>
+   <button aria-pressed="false" data-f="Undergraduate">Undergraduate</button>
+   <button aria-pressed="false" data-f="Masters">Masters</button>
+   <button aria-pressed="false" data-f="PhD">PhD</button>
+  </div>
+  <div class="grid" id="programGrid"></div>
+ </section>
+
+ <section id="news" class="news">
+  <h2>News and notices</h2>
+  <p class="sub">Latest updates from the university.</p>
+  <div class="panel">
+   <article><time>Dec 19, 2026</time><h3>Robotics team wins national competition</h3><p>The team beat 40 universities with an autonomous inspection robot.</p></article>
+   <article><time>Dec 12, 2026</time><h3>Industry internship fair on Jan 12</h3><p>Over 30 companies will interview third and fourth-year students.</p></article>
+   <article><time>Dec 1, 2026</time><h3>New cyber security lab opens</h3><p>The lab has isolated networks for hands-on attack and defense practice.</p></article>
+  </div>
+ </section>
+
+ <section id="apply">
+  <h2>Apply for admission</h2>
+  <p class="sub">This is a demo form. Nothing is sent anywhere; the submission is shown below.</p>
+  <div class="panel">
+   <form id="appForm" novalidate>
+    <div><label for="n">Full name</label><input id="n" name="name" autocomplete="name" required></div>
+    <div><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
+    <div><label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="tel"></div>
+    <div><label for="pr">Program</label><select id="pr" name="program" required></select></div>
+    <div class="full"><label for="m">Why do you want to join?</label><textarea id="m" name="why" rows="4"></textarea></div>
+    <div class="full actions">
+     <button class="btn p" type="submit">Submit application</button>
+     <button class="btn" type="reset" id="reset">Clear form</button>
+     <span class="msg" id="msg" role="status"></span>
+    </div>
+   </form>
+   <div id="submitted" class="panel" style="margin-top:18px" hidden>
+    <h3>Submitted applications (this session)</h3>
+    <ul class="dates" id="list"></ul>
+   </div>
+  </div>
+ </section>
+
+ <section id="contact">
+  <h2>Contact</h2>
+  <p class="sub">Reach the admissions office.</p>
+  <div class="contact">
+   <div class="panel"><h3>Email</h3><p>admissions@northgate.test</p></div>
+   <div class="panel"><h3>Phone</h3><p>+92 42 0000000</p></div>
+   <div class="panel"><h3>Address</h3><p>8 Tech Avenue, Lahore, Pakistan</p></div>
+  </div>
+ </section>
+</main>
+<footer>Northgate Institute of Technology. Sample content for testing only.</footer>
+
+<script>
+const programs=[
+ {t:"BE Electrical Engineering",l:"Undergraduate",d:"4 years",s:"Power systems, electronics and control."},
+ {t:"BE Mechanical Engineering",l:"Undergraduate",d:"4 years",s:"Design, manufacturing and robotics."},
+ {t:"BS Cyber Security",l:"Undergraduate",d:"4 years",s:"Network defense, forensics and secure software."},
+ {t:"MS Artificial Intelligence",l:"Masters",d:"2 years",s:"Machine learning, vision and language models."},
+ {t:"MS Robotics",l:"Masters",d:"2 years",s:"Autonomous systems built in our workshop."},
+ {t:"PhD Engineering Sciences",l:"PhD",d:"3 to 5 years",s:"Industry-linked research with lab placements."}
+];
+const grid=document.getElementById('programGrid'),sel=document.getElementById('pr');
+function render(f){
+ grid.innerHTML='';
+ programs.filter(p=>f==='all'||p.l===f).forEach(p=>{
+  const d=document.createElement('div');d.className='panel card';
+  d.innerHTML='<h3></h3><p></p><span class="tag"></span><span class="tag"></span>';
+  d.children[0].textContent=p.t;d.children[1].textContent=p.s;
+  d.children[2].textContent=p.l;d.children[3].textContent=p.d;
+  grid.appendChild(d);
+ });
+}
+programs.forEach(p=>{const o=document.createElement('option');o.textContent=p.t;sel.appendChild(o)});
+render('all');
+document.getElementById('tabs').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ render(b.dataset.f);
+});
+const form=document.getElementById('appForm'),msg=document.getElementById('msg'),list=document.getElementById('list'),box=document.getElementById('submitted');
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const f=new FormData(form),name=(f.get('name')||'').trim(),email=(f.get('email')||'').trim();
+ if(!name||!/^\S+@\S+\.\S+$/.test(email)){msg.className='msg err';msg.textContent='Enter your name and a valid email address.';return}
+ const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b');
+ a.textContent=name+' ('+email+')';b.textContent=f.get('program');
+ li.append(a,b);list.prepend(li);box.hidden=false;
+ form.reset();msg.className='msg ok';msg.textContent='Application submitted.';
+});
+document.getElementById('reset').addEventListener('click',()=>{msg.textContent=''});
+</script>
+</body>
+</html>
